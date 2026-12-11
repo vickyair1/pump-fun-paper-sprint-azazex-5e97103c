@@ -1,11 +1,12 @@
-// Entry point: wire the sprint strategy into the kit shim.
+// Bot entry point: hand every batch to a single sprint strategy
+// instance running inside the kit shim.
 import { runBot } from './vendor/makefun-bot.ts';
 import { SprintStrategy } from './strategy.ts';
 
-const strategy = new SprintStrategy();
+const sprint = new SprintStrategy();
 
 await runBot({
   onBatch(state, batch) {
-    return strategy.onBatch(state, batch);
+    return sprint.onBatch(state, batch);
   },
 });
