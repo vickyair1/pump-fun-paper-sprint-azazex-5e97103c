@@ -1,4 +1,4 @@
-// Paper sprint strategy for pump.fun curves (push-0500 revision).
+// Paper sprint strategy for pump.fun curves (push-1100 revision).
 //
 // The book is led by small "probe" positions. A probe opens only after a
 // coin has already fallen at least 20% from its peak price and then
@@ -8,19 +8,19 @@
 // always look like that, whereas completions bundled into the create
 // slot are gone before any order can land.
 //
-// Sizing follows proof. A probe starts at 0.25 SOL, steps up toward
-// 10.5 SOL once reserves cross 28, and is held at that size once
+// Sizing follows proof. A probe starts at 0.30 SOL, steps up toward
+// 11.5 SOL once reserves cross 28, and is held at that size once
 // reserves cross 55 (the harness order cap paces the fills). Profits
-// are banked in two slices on the way up (5% at 1.3x cost, 50% at
-// 2.2x), with a half-exit if reserves stall high for a while. Hard
+// are banked in two slices on the way up (10% at 1.5x cost, 50% at
+// 1.8x), with a half-exit if reserves stall high for a while. Hard
 // exits cover a weak mark, reserves falling through entry-relative
 // and peak-relative floors, a long reserve stall, and a maximum hold.
 //
 // Beside the probe book sits an early-flow sleeve for brand-new curves
 // showing genuine outside demand: the creator bought a modest amount
 // in the first slots, at least five non-creator buyers followed, and
-// the creator has not sold. Those scalp positions cap at 2.0 SOL and
-// normally exit on a 1.15x target, a 0.85x stop, a creator sell, or a
+// the creator has not sold. Those scalp positions cap at 2.6 SOL and
+// normally exit on a 1.08x target, a 0.75x stop, a creator sell, or a
 // 300-slot clock. If an early position instead reaches 28 SOL of
 // reserves while still at or above cost, it graduates into the probe
 // book and rides the completion run under probe rules.
@@ -40,7 +40,7 @@ const CFG = {
   // gates shared by the rider and probe books
   dipCeiling: 0.80, // deepest dip must reach at most 80% of peak price
   recoveryFloor: 0.95, // current price must be back at 95% of peak
-  flowLookback: 150,
+  flowLookback: 100,
   flowMin: 0.6,
   flowMinBuyers: 3,
   creatorBuyCap: 4.0,
@@ -62,26 +62,26 @@ const CFG = {
   // probe book
   probeRqLo: 4,
   probeRqHi: 32,
-  probeStake: 0.25,
+  probeStake: 0.3,
   probeLoadRef: 10.5, // reference for the staged load targets below
   stageOneRq: 28,
-  stageOneSol: 10.5,
+  stageOneSol: 11.5,
   stageTwoRq: 55,
-  stageTwoSol: 10.5,
+  stageTwoSol: 11.5,
   graduateRq: 28,
   graduateMark: 0.95,
   probeMax: 1,
   probeMaxHold: 2500,
   // profit banking and exits for rider/probe positions
-  bankOneMult: 1.3,
-  bankOneFrac: 0.05,
-  bankTwoMult: 2.2,
+  bankOneMult: 1.5,
+  bankOneFrac: 0.1,
+  bankTwoMult: 1.8,
   bankTwoFrac: 0.5,
   stallZone: 72,
   stallBankAfter: 140,
   markFloor: 0.85,
-  entryRqFloor: 0.80,
-  peakRqTrail: 0.65,
+  entryRqFloor: 0.85,
+  peakRqTrail: 0.7,
   stallLimit: 150,
   creatorSellExitSol: 0,
   creatorSellExitWindow: 30,
@@ -97,9 +97,9 @@ const CFG = {
   earlyRqHi: 50,
   earlyTrades: 4,
   earlyBuyers: 5,
-  earlyCap: 2.0,
-  earlyTakeProfit: 1.15,
-  earlyStopLoss: 0.85,
+  earlyCap: 2.6,
+  earlyTakeProfit: 1.08,
+  earlyStopLoss: 0.75,
   earlyMaxHold: 300,
   earlyMax: 1,
   // breadth sleeve
